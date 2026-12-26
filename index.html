@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101522">
+<title>FGO 英灵属性测试</title>
+<style>
+:root{--bg:#0d1220;--panel:#151d2e;--panel2:#1b263b;--line:#2d3b55;--text:#eef3ff;--muted:#a9b5ca;--blue:#82b7ff;--gold:#e6c77b;--pink:#d9a6c9;--good:#9bd3b1}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#263c60 0%,#111a2b 38%,var(--bg) 75%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:820px;margin:auto;padding:24px 16px 56px}
+.hero{padding:30px 22px 26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(38,57,88,.92),rgba(18,26,42,.96));box-shadow:0 18px 50px #0005;position:relative;overflow:hidden}
+.hero:after{content:"✦";position:absolute;right:22px;top:14px;font-size:76px;color:#e6c77b22}
+.eyebrow{letter-spacing:.18em;color:var(--gold);font-size:12px;font-weight:700}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.15;margin:10px 0 12px}
+.sub{color:var(--muted);max-width:600px;margin:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.pill{border:1px solid #52627c;border-radius:999px;padding:5px 11px;color:#dbe7fa;font-size:12px}
+.panel{margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:18px;background:rgba(21,29,46,.94)}
+h2{font-size:22px;margin:0 0 8px}
+h3{font-size:17px;margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.progressrow{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:8px}
+.progress{height:7px;background:#29354b;border-radius:9px;overflow:hidden}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .2s}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}
+.question:last-child{border-bottom:0;padding-bottom:0}
+.qtitle{font-weight:650;margin-bottom:12px}
+.options{display:grid;gap:8px}
+.option{display:flex;gap:11px;align-items:flex-start;border:1px solid #34435c;background:#182338;border-radius:12px;padding:11px 13px;cursor:pointer;transition:.15s}
+.option:hover{border-color:#789ac8;background:#1d2b43}
+.option:has(input:checked){border-color:var(--blue);background:#233754;box-shadow:inset 0 0 0 1px #82b7ff55}
+.option input{accent-color:#82b7ff;margin-top:5px;flex:0 0 auto}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{background:linear-gradient(110deg,#8abaff,#d7c18a);color:#111827}
+.secondary{background:#26344c;color:#e8effb;border:1px solid #43536e}
+button:disabled{opacity:.4;cursor:not-allowed}
+textarea,input[type=text]{width:100%;border:1px solid #3a4962;border-radius:10px;background:#111a2a;color:var(--text);padding:11px;font:inherit}
+textarea{min-height:78px;resize:vertical}
+.hidden{display:none!important}
+.result{border:1px solid #6b6380;background:linear-gradient(150deg,#252a43,#171e31);border-radius:20px;padding:24px}
+.alignment{font-size:clamp(32px,8vw,48px);font-weight:850;letter-spacing:.03em;color:var(--gold);line-height:1.2;margin:8px 0}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:#111a2a;border:1px solid #35425a;border-radius:12px;padding:12px}
+.stat b{display:block;color:var(--blue);font-size:13px;margin-bottom:3px}
+.scale{height:8px;border-radius:20px;background:#2d3a50;overflow:hidden;margin-top:8px}
+.scale span{display:block;height:100%;background:linear-gradient(90deg,#82b7ff,#e6c77b)}
+.cardtitle{font-size:24px;color:var(--gold);margin:0}
+.result p{margin:8px 0}
+.tag{display:inline-block;border:1px solid #5b6b83;border-radius:999px;padding:4px 9px;font-size:12px;color:#dce7f7;margin:3px 4px 3px 0}
+.notice{font-size:12px;color:var(--muted);margin-top:14px}
+footer{text-align:center;color:#77869f;font-size:12px;margin-top:24px}
+@media(max-width:560px){.panel{padding:17px}.hero{padding:24px 18px}.resultgrid{grid-template-columns:1fr 1fr}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="eyebrow">FATE / GRAND ORDER · PERSONALITY ALIGNMENT</div>
+  <h1>你的英灵属性是什么？</h1>
+  <p class="sub">一场关于阵营、道德、意志与人性的测试。完成 6 个部分、共 36 道情境题，看看你的灵基资料会如何记载。</p>
+  <div class="meta"><span class="pill">36 道题</span><span class="pill">预计 6–10 分钟</span><span class="pill">九宫格阵营判定</span></div>
+</header>
+
+<section id="intro" class="panel">
+  <h2>测试说明</h2>
+  <p class="muted">请选择更接近你真实反应的选项，而不是你认为“应该”选择的答案。没有标准答案，也不需要刻意选看起来更善良或更酷的选项。</p>
+  <p class="muted small">本测试是粉丝向趣味人格问卷，不是官方 FGO 测验，也不是心理诊断。结果会根据你的回答给出一个倾向性阵营。</p>
+  <div class="actions"><button class="primary" id="start">开始测试</button></div>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="progressrow"><span id="partlabel">第一部分 · 阵营属性</span><span id="count">0 / 36</span></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div id="questions"></div>
+  <div class="actions">
+    <button class="secondary" id="prev">上一部分</button>
+    <button class="primary" id="next">下一部分</button>
+  </div>
+  <p class="notice">可以随时返回修改答案。每一部分的补充说明均为选填。</p>
+</section>
+
+<section id="result" class="panel hidden">
+  <div class="result">
+    <div class="eyebrow">YOUR SERVANT ALIGNMENT</div>
+    <div class="alignment" id="alignment">中立·中庸</div>
+    <p class="muted" id="alignmentEn"></p>
+    <div class="resultgrid">
+      <div class="stat"><b>秩序 / 混沌倾向</b><span id="axis1"></span><div class="scale"><span id="scale1"></span></div></div>
+      <div class="stat"><b>善 / 恶倾向</b><span id="axis2"></span><div class="scale"><span id="scale2"></span></div></div>
+      <div class="stat"><b>核心驱动力</b><span id="drive"></span></div>
+      <div class="stat"><b>行为倾向</b><span id="style"></span></div>
+    </div>
+    <h3 class="cardtitle" id="profileTitle">无名的观测者</h3>
+    <p id="summary"></p>
+    <div id="traits"></div>
+    <p class="notice">本结果为趣味性推断。FGO 的阵营属性是角色设定分类，现实人格无法被九宫格完整概括。</p>
+  </div>
+  <div class="actions">
+    <button class="primary" id="copy">复制结果</button>
+    <button class="secondary" id="restart">重新测试</button>
+  </div>
+  <p id="copymsg" class="notice" aria-live="polite"></p>
+</section>
+<footer>FGO 风格同人趣味测试 · 非官方作品</footer>
+</div>
+
+<script>
+const parts = [
+{title:"第一部分 · 阵营属性", qs:[
+["如果一条规则明显不合理，但所有人都必须遵守，你会？",["即使不合理，也应该维护规则的权威","先遵守，但会尝试改变规则","规则本身不合理，凭什么要遵守","看它是否妨碍我，不妨碍就算了"]],
+["假设你有能力拯救一个陌生人，但需要牺牲自己的重要利益，你会？",["救。人的生命比我的利益重要","看具体情况，不能一概而论","不救，我没有义务牺牲自己","取决于这个人是谁，以及我怎么看待他"]],
+["你认为一个人应该如何面对自己犯下的不可挽回的错误？",["承担责任，接受惩罚","尽可能弥补，但不必一直惩罚自己","既然无法挽回，就没必要回头","如果结果是我想要的，我不认为需要后悔"]],
+["如果全世界都认为某件事是正确的，但你确信它是错的，你会？",["坚持自己的判断，即使孤立无援","寻找证据，试图说服大家","暂时顺从，等待改变的机会","我不在乎世界怎么想，我只在乎自己的选择"]],
+["你更认同哪句话？",["秩序是文明得以存在的基础","自由必须建立在责任之上","没有绝对正确的规则","只要能实现目标，手段并非最重要"]],
+["如果一个人为了保护自己珍视的东西，伤害了无辜者，你怎么看？",["不能接受，动机不能抵消伤害","可以理解，但仍然应该承担责任","我能理解，人在极端情况下会做出选择","只要保护住了重要的东西，我认为值得"]]]},
+{title:"第二部分 · 善恶与价值观",qs:[
+["如果你发现一个人正在做坏事，但他这么做是为了保护自己的家人，你会？",["仍然阻止他，不能因为理由正当化伤害","理解他的处境，但不会替他开脱","只要没有伤害到我，我不会干涉","如果换成我，可能也会做一样的事"]],
+["你认为应该优先保护哪一方？",["人数更多的一方","无辜且弱势的一方","自己珍视的人","不应该预先决定，必须看具体情况"]],
+["你认为一个人一生都在做正确的事，却从未得到任何回报，你觉得？",["这就是值得尊敬的人","很可惜，但不能因此否定他的选择","人应该首先考虑自己，不必如此牺牲","正确与否不应该由回报决定"]],
+["你有机会推翻一个你认为腐朽的制度，但这会导致社会短期内陷入混乱，你会？",["不会，稳定比改革重要","会，但必须尽可能控制代价","会，旧制度不值得留恋","取决于新秩序是否值得期待"]],
+["你怎么看待复仇？",["复仇不能带来正义","可以理解，但不应该让仇恨支配自己","只要对象确实有罪，复仇没有问题","有些事情不需要正义，只需要一个结果"]],
+["假设有一个你非常讨厌的人向你求助，而且只有你能帮他，你会？",["帮他，个人好恶不应该影响原则","先确认情况，再决定","不帮，我没有义务帮助讨厌的人","帮不帮取决于我当时的心情"]]]},
+{title:"第三部分 · 自由意志与自我",qs:[
+["假设你出生在一个高度完善的社会，所有人的人生都被安排得井井有条，你会？",["接受安排，稳定而幸福的生活没有什么不好","接受大部分安排，但保留自己的选择权","感到窒息，我不想被安排人生","如果结果很好，我不介意过程被安排"]],
+["如果你发现自己毕生追求的目标其实是别人灌输给你的，你会？",["继续追求，至少它已经成为我的人生","重新审视，看看自己是否真的喜欢","立即放弃，我不想活在别人的期待里","无所谓，目标是谁给的并不重要"]],
+["你认为一个人最应该忠于什么？",["自己认可的原则","自己珍视的人","自己的欲望和真实感受","自己选择承担的责任"]],
+["如果你拥有绝对的权力，而且不会受到任何惩罚，你最可能怎么做？",["维持现有秩序，让一切正常运转","改变我认为不合理的地方","做自己一直想做却无法做的事情","我不会预设自己会怎么做，要看当时的想法"]],
+["假设所有人都反对你的选择，但你知道自己不后悔，你会？",["坚持到底，不需要别人理解","尝试解释，但不会因此放弃","重新考虑，群体的意见也有参考价值","只要不影响我的生活，我不在乎他们怎么想"]],
+["如果必须在绝对的自由和绝对的安全之间选择，你会？",["绝对的安全","更倾向安全，但需要一定自由","绝对的自由","两者都不想要，我希望自己决定承担多少风险"]]]},
+{title:"第四部分 · 极端情境与底线",qs:[
+["假设你深爱的人犯下了严重罪行，而且证据确凿，你会？",["亲自将他交给法律","希望他承担责任，但会尽可能保护他","无论如何都站在他那边","先弄清楚事情的全部经过，再决定"]],
+["如果牺牲一个无辜的人，就能拯救一百个人，你会？",["不会主动牺牲无辜者","会，但这是一件必须承担罪责的事","会，拯救更多人更重要","无法接受这种选择，宁愿寻找其他办法"]],
+["如果你确信自己不可能获得幸福，但可以让很多人幸福，你会？",["愿意牺牲自己","不愿意，我也有追求幸福的权利","取决于我是否在乎那些人","我不认为自己有义务拯救所有人"]],
+["如果一个人背叛了你，但他后来遭遇了极大的不幸，你会？",["仍然无法原谅他","不再追究，但也不会重新接纳他","愿意帮助他，过去的事情已经过去","看情况，我不一定会产生任何同情"]],
+["假设你可以抹去自己人生中所有痛苦的记忆，但也会失去由这些经历塑造的部分自我，你会？",["愿意，痛苦没有必要保留","不愿意，那些经历也是我的一部分","取决于失去的记忆有多痛苦","我不在乎过去的自己，重要的是现在"]],
+["当你发现自己正在成为曾经最讨厌的那种人，你会？",["立即停下来，无论代价是什么","感到恐惧，并努力改变","如果这样能实现我的目标，我可以接受","我不会用过去的标准限制现在的自己"]]]},
+{title:"第五部分 · 欲望、权力与人性",qs:[
+["如果你能够获得一种绝对不会被剥夺的东西，你最想要什么？",["强大的力量，能够保护自己和想保护的人","绝对的自由，不受任何人支配","永恒的生命和探索世界的机会","被所有人理解、认可和记住","平静而舒适的生活，不必再为任何事情焦虑"]],
+["如果你拥有远超常人的能力，你希望别人如何看待你？",["敬畏我，因为我确实足够强大","尊重我，但不必崇拜我","喜欢我，愿意主动接近我","不必关注我，我不需要别人的评价"]],
+["假设你可以轻易得到自己想要的一切，但这会让你失去奋斗和追求的过程，你会？",["接受，结果比过程重要","不接受，追求本身也是乐趣","取决于我想要的究竟是什么","可能会接受一部分，但我仍然需要新的目标"]],
+["你如何看待人类？",["人类值得被保护，即使他们有很多缺点","人类既有善意也有恶意，不必过分美化","人类很有趣，我想观察他们、了解他们","人类并没有什么特别的，和其他生物一样"]],
+["如果你注定无法被历史记住，你会觉得遗憾吗？",["会，我希望自己的存在留下痕迹","有些遗憾，但不影响我生活","不会，我的人生不需要被后人评价","取决于我活着的时候是否得到了想要的东西"]],
+["如果有一天，你发现自己真正想要的东西与世俗意义上的幸福完全相反，你会？",["放弃它，幸福和安稳更重要","认真考虑，但最终听从自己的内心","追求它，即使要付出很大代价","我不认为世俗幸福有资格替我决定人生"]]]},
+{title:"第六部分 · 命运、世界与选择",qs:[
+["如果你发现这个世界的运行机制本身就是错误的，你会？",["尽可能修复它，哪怕需要付出漫长的时间","推翻它，建立一套新的运行机制","只要我能在其中生活，就没有必要改变","先弄清楚它为什么会变成这样"]],
+["如果命运已经注定某个人会遭遇悲剧，你会？",["无论如何都要改变他的命运","如果改变命运会伤害更多人，我不会干涉","命运是否注定并不重要，我只看自己想怎么做","接受命运，但不会因此放弃陪伴他"]],
+["如果人类文明即将灭亡，而你有能力阻止，你会？",["不惜一切代价拯救人类文明","尽力拯救，但不会牺牲一切","只拯救自己和珍视的人","不认为人类文明必须永远延续"]],
+["你认为永恒是一种怎样的东西？",["值得追求，永恒意味着不再失去","令人恐惧，没有变化的永恒是牢笼","无所谓，重要的是当下的体验","很有吸引力，我想看看一切最终会变成什么样"]],
+["如果你必须在自己和一个与你毫无关系的陌生人之间选择谁活下来，你会？",["让陌生人活下来","优先选择自己","无法轻易决定，要看具体情况","我不接受这个前提，会寻找其他可能"]],
+["如果你有机会实现一个愿望，但实现后世界会因此发生巨大改变，你会？",["放弃愿望，不想让世界承担代价","实现愿望，既然有机会就不该放弃","先判断改变究竟是好是坏","只要这是我真正想要的，我愿意承担后果"]]]}
+];
+
+// Per-option scoring: order axis (- = order, + = chaos); morality axis (- = good, + = evil).
+// This is an authored fan-test rubric, not an objective psychological scale.
+const scores = [
+[[-1,-1],[-.4,-.2],[.7,.2],[.5,.4]],
+[[0,-.8],[0,0],[.3,.7],[.2,.2]],
+[[-.5,-.6],[0,-.2],[.4,.2],[.5,.8]],
+[[.6,-.2],[-.3,-.2],[-.6,.1],[.6,.3]],
+[[-1,-.2],[-.3,-.4],[.4,.1],[.7,.9]],
+[[-.6,-.9],[-.3,-.5],[.2,.1],[.6,.8]],
+[[0,-.8],[-.2,-.3],[.5,.2],[.3,.2]],
+[[0,-.7],[-.2,-.8],[.3,.4],[0,0]],
+[[-.5,-.7],[-.2,-.4],[.4,.4],[-.2,-.2]],
+[[-1,-.3],[-.2,-.4],[.7,.3],[0,0]],
+[[-.2,-.4],[0,-.2],[.3,.4],[.5,.5]],
+[[-.5,-.7],[-.2,-.3],[.4,.4],[.2,.3]],
+[[-1,-.2],[-.4,-.3],[.8,.1],[.2,.1]],
+[[0,-.2],[-.2,-.2],[.8,.2],[.2,.3]],
+[[-.5,-.4],[-.2,-.2],[.7,.4],[-.2,-.1]],
+[[-1,-.2],[-.3,-.2],[.8,.2],[0,0]],
+[[.6,-.2],[-.2,-.2],[0,0],[.1,.1]],
+[[-.7,-.7],[.2,.2],[.2,.8],[0,0]],
+[[0,-.8],[.2,-.2],[.1,.4],[.2,.2]],
+[[-.3,-.2],[-.1,-.1],[.2,.1],[.2,.4]],
+[[-.4,-.3],[0,-.1],[.5,.2],[.6,.6]],
+[[-.8,-.4],[-.3,-.2],[.4,.3],[.2,.2]],
+[[-.5,-.8],[.2,.2],[.7,.8],[0,0]],
+[[-.5,-.2],[.2,.2],[.3,.5],[.4,.4]],
+[[-.2,-.2],[.1,.1],[.1,.2],[.3,.2],[-.3,-.2]],
+[[-.6,-.5],[.2,.2],[.5,.5],[0,0]],
+[[-1,-.8],[-.3,-.3],[.7,.5],[0,0]],
+[[-.5,-.3],[.3,.3],[.7,.2],[0,-.2]],
+[[-.5,-.8],[.2,.1],[.5,.6],[.3,.5]],
+[[-.5,-.2],[.7,.3],[0,0],[.1,.1]],
+[[-.5,-.7],[-.2,-.3],[.4,.2],[.5,.6]],
+[[-.5,-.7],[-.2,-.3],[.4,.5],[.7,.7]],
+[[0,-.2],[.4,.1],[.2,.2],[0,0]],
+[[-.5,-.8],[-.2,-.2],[.7,.4],[.5,.5]],
+[[-.3,-.2],[.5,.1],[.2,.1],[.1,.1]],
+[[-.5,-.3],[.5,.3],[-.2,-.2],[.3,.2]]
+];
+
+let answers = Array(36).fill(null);
+let current = 0;
+const intro=document.getElementById('intro'), quiz=document.getElementById('quiz'), result=document.getElementById('result');
+const qbox=document.getElementById('questions');
+const flat=parts.flatMap((p,pi)=>p.qs.map((q,qi)=>({part:pi,q,qi})));
+function render(){
+  const p=parts[current]; document.getElementById('partlabel').textContent=p.title;
+  qbox.innerHTML='';
+  p.qs.forEach((q,qi)=>{
+    const idx=current*6+qi;
+    const div=document.createElement('div'); div.className='question';
+    const title=document.createElement('div'); title.className='qtitle'; title.textContent=`Q${idx+1}. ${q[0]}`; div.appendChild(title);
+    const opts=document.createElement('div'); opts.className='options';
+    q[1].forEach((txt,oi)=>{
+      const label=document.createElement('label'); label.className='option';
+      const radio=document.createElement('input'); radio.type='radio'; radio.name='q'+idx; radio.value=oi;
+      radio.checked=answers[idx]===oi;
+      radio.addEventListener('change',()=>{answers[idx]=oi;updateProgress();});
+      const span=document.createElement('span'); span.textContent=txt;
+      label.append(radio,span); opts.appendChild(label);
+    });
+    div.appendChild(opts); qbox.appendChild(div);
+  });
+  document.getElementById('prev').disabled=current===0;
+  document.getElementById('next').textContent=current===5?'查看结果':'下一部分';
+  updateProgress();
+}
+function updateProgress(){
+  const done=answers.filter(x=>x!==null).length;
+  document.getElementById('count').textContent=`${done} / 36`;
+  document.getElementById('bar').style.width=(done/36*100)+'%';
+}
+document.getElementById('start').onclick=()=>{intro.classList.add('hidden');quiz.classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('prev').onclick=()=>{if(current>0){current--;render();}};
+document.getElementById('next').onclick=()=>{
+  const missing=answers.slice(current*6,current*6+6).filter(x=>x===null).length;
+  if(missing){alert(`这一部分还有 ${missing} 道题未作答。`);return;}
+  if(current<5){current++;render();window.scrollTo({top:0,behavior:'smooth'});}
+  else showResult();
+};
+function showResult(){
+  let order=0,moral=0,drive=[0,0,0,0,0],style=[0,0,0,0];
+  answers.forEach((a,i)=>{const s=scores[i][a];order+=s[0];moral+=s[1];});
+  // Extra preference signals from the motivation/personhood questions.
+  const driveMap={24:[0,0,1,0,0],25:[1,0,0,0],26:[0,1,0,0],27:[0,0,1,0],28:[0,0,0,1],29:[0,1,0,0]};
+  Object.entries(driveMap).forEach(([i,arr])=>arr.forEach((v,j)=>drive[j]+=v*(answers[+i]===null?0:1)));
+  const orderLabel=order < -3 ? '秩序倾向' : order > 3 ? '混沌倾向' : '中立倾向';
+  const moralLabel=moral < -3 ? '善倾向' : moral > 3 ? '恶倾向' : '中庸倾向';
+  const a=orderLabel.startsWith('秩序')?'秩序':orderLabel.startsWith('混沌')?'混沌':'中立';
+  const b=moralLabel.startsWith('善')?'善':moralLabel.startsWith('恶')?'恶':'中庸';
+  const en={秩序:'Lawful',中立:'Neutral',混沌:'Chaotic'}[a]+' / '+{善:'Good',中庸:'Balanced',恶:'Evil'}[b];
+  const driveNames=['力量与守护','自由与自主','探索与理解','被认可与留下痕迹','安稳与安全'];
+  const driveCount=[0,0,0,0,0];
+  const q24=answers[24],q25=answers[25],q26=answers[26],q27=answers[27],q28=answers[28],q29=answers[29];
+  if(q24===0)driveCount[0]+=2;if(q24===1)driveCount[1]+=2;if(q24===2)driveCount[2]+=2;if(q24===3)driveCount[3]+=2;if(q24===4)driveCount[4]+=2;
+  if(q25===0)driveCount[0]++;if(q25===1)driveCount[3]++;if(q25===2)driveCount[3]++;if(q25===3)driveCount[1]++;
+  if(q26===1)driveCount[2]++;if(q26===3)driveCount[2]++;
+  if(q27===2)driveCount[2]+=2;
+  if(q28===0)driveCount[3]+=2;if(q28===1)driveCount[3]++;
+  if(q29===1||q29===2||q29===3)driveCount[1]++;
+  const driveName=driveNames[driveCount.indexOf(Math.max(...driveCount))];
+  const styleName=orderLabel==='秩序倾向'?'原则与责任导向':orderLabel==='混沌倾向'?'自主与突破导向':'情境判断与个人边界';
+  const titleMap={'秩序-善':'守序的守护者','秩序-中庸':'秩序的观察者','秩序-恶':'冷静的统御者','中立-善':'温和的独行者','中立-中庸':'无名的观测者','中立-恶':'自我意志的追寻者','混沌-善':'自由的理想主义者','混沌-中庸':'不受定义的旅人','混沌-恶':'叛逆的征服者'};
+  const key=a+'-'+b;
+  const summaries={
+   '秩序-善':'你倾向于相信规则、责任与保护他人的价值。你希望在秩序之中实现善意，也愿意为自己认可的原则承担责任。',
+   '秩序-中庸':'你重视结构、稳定与可持续的规则，但不一定把道德理想放在所有事情之前。你更愿意让世界保持可运作。',
+   '秩序-恶':'你倾向于认可明确的等级、规则与控制力。你可能更重视效率、目标和秩序本身，而非普遍的善意。',
+   '中立-善':'你不盲从规则，但有较明确的善意与保护倾向。你更愿意根据具体的人和情境作出选择。',
+   '中立-中庸':'你倾向于独立判断，不轻易把自己交给某种宏大原则。你会考虑秩序、自由与后果，但最终保留自己的选择权。',
+   '中立-恶':'你倾向于把个人意志与目标放在较高位置，对普遍道德义务保持距离。你未必主动伤害他人，但也不认为自己必须服从共同价值。',
+   '混沌-善':'你愿意挑战既有规则，但驱动力更多来自自由、个人信念或保护他人的愿望。',
+   '混沌-中庸':'你不愿被既定规则定义，倾向于根据自己的判断行动，同时不必然追求破坏或伤害。',
+   '混沌-恶':'你较愿意为自身目标突破规则与既有约束，可能把意志、力量和结果置于普遍规范之上。'
+  };
+  document.getElementById('alignment').textContent=a+' · '+b;
+  document.getElementById('alignmentEn').textContent=en;
+  document.getElementById('axis1').textContent=orderLabel;
+  document.getElementById('axis2').textContent=moralLabel;
+  document.getElementById('scale1').style.width=Math.max(8,Math.min(100,50+order*5))+'%';
+  document.getElementById('scale2').style.width=Math.max(8,Math.min(100,50-moral*5))+'%';
+  document.getElementById('drive').textContent=driveName;
+  document.getElementById('style').textContent=styleName;
+  document.getElementById('profileTitle').textContent=titleMap[key];
+  document.getElementById('summary').textContent=summaries[key];
+  const traitText=[`阵营倾向：${a} / ${b}`,`核心驱动力：${driveName}`,`行为倾向：${styleName}`];
+  document.getElementById('traits').innerHTML=traitText.map(t=>`<span class="tag">${t}</span>`).join('');
+  result.dataset.share=`【FGO 英灵属性测试】\n我的阵营：${a}·${b}（${en}）\n灵基称号：${titleMap[key]}\n核心驱动力：${driveName}\n行为倾向：${styleName}\n${summaries[key]}\n—— FGO 风格同人趣味测试`;
+  quiz.classList.add('hidden');result.classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('copy').onclick=async()=>{
+  const t=result.dataset.share;
+  try{await navigator.clipboard.writeText(t);document.getElementById('copymsg').textContent='结果已复制，可以发给朋友了。';}
+  catch(e){document.getElementById('copymsg').textContent=t;}
+};
+document.getElementById('restart').onclick=()=>{answers=Array(36).fill(null);current=0;result.classList.add('hidden');quiz.classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'});};
+</script>
+</body>
+</html>
